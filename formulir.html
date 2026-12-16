@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital</title>
+    <link rel="stylesheet" href="formulir.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="logoperpus.png" alt="Logo Perpustakaan">
+        </a>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="About.html">About</a>
+            <a href="katalog.html">Katalog</a>
+            <a href="newmember.html">Member Baru</a>
+            <a href="peminjaman.html">Pinjam</a>
+            <a href="formulir.html">Usulan Buku</a>
+        </nav>
+    </header>
+
+    <h1>Formulir Usulan Buku</h1>
+
+    <form id="formUsulan">
+
+        <label for="judul">Judul Buku:</label>
+        <input type="text" id="judul" name="judul" required>
+
+        <label for="penulis">Nama Penulis:</label>
+        <input type="text" id="penulis" name="penulis" required>
+
+        <label for="kategori">Kategori Buku:</label>
+        <select id="kategori" name="kategori" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="IPA">IPA</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="Matematika">Matematika</option>
+            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+            <option value="Bahasa Inggris">Bahasa Inggris</option>
+        </select>
+
+        <label for="alasan">Alasan Mengusulkan:</label>
+        <textarea id="alasan" name="alasan" rows="5" required></textarea>
+
+        <label for="pengusul">Nama Pengusul:</label>
+        <input type="text" id="pengusul" name="pengusul" required>
+
+        <input type="submit" value="Kirim Usulan">
+
+    </form>
+
+    <footer>
+        <p>&copy; 2026 Perpustakaan Digital - Kelompok A4 - Teknologi Informasi UIN Mataram</p>
+    </footer>
+
+    <script src="formulir.js"></script>
+
+</body>
+</html>

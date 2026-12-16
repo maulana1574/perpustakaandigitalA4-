@@ -1,0 +1,123 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: darkslategray;
+    width: 100%;
+    padding: 10px 30px;
+    margin-bottom: 25px;
+}
+
+header img {
+    display: block;
+    height: 70px;
+    width: auto;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 20px;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: firebrick;
+}
+
+h1 {
+    text-align: center;
+    color: firebrick;
+    font-size: 36px;
+}
+
+main {
+    width: calc(100% - 40px);
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+h2 {
+    color: firebrick;
+    font-size: 22px;
+    border-left: 5px solid firebrick;
+    padding-left: 10px;
+}
+
+#hasil p {
+    background-color: white;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.tombol {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tombol a,
+.tombol button {
+    background-color: firebrick;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tombol a:hover,
+.tombol button:hover {
+    background-color: darkred;
+}
+
+footer {
+    background-color: darkslategray;
+    color: white;
+    text-align: center;
+    width: 100%;
+    padding: 15px;
+    margin-top: auto;
+}
+
+footer p {
+    background: none;
+    border: none;
+    color: white;
+    text-align: center;
+    padding: 2px;
+    margin: 0;
+}
