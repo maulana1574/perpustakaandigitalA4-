@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan Digital</title>
+  <link rel="stylesheet" href="peminjaman.css">
+</head>
+<body>
+
+  <header>
+    <img src="logoperpus.png" alt="Logo Perpustakaan">
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="About.html">About</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="newmember.html">Member Baru</a>
+      <a href="peminjaman.html">Pinjam</a>
+      <a href="formulir.html">Usulan Buku</a>
+    </nav>
+  </header>
+
+  <div class="judul">
+    <h1>Form Peminjaman Buku</h1>
+  </div>
+
+  <div class="form" id="formPinjam">
+
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama">
+
+    <label>Judul Buku</label>
+    <select id="buku">
+      <option value="">-- Pilih Buku --</option>
+      <option>Pemrograman Dasar</option>
+      <option>Pemrograman Web</option>
+      <option>Jaringan Komputer</option>
+      <option>Analisis Numerik</option>
+      <option>Matematika Diskrit</option>
+    </select>
+
+    <label>Tanggal Pinjam</label>
+    <input type="date" id="tglPinjam">
+
+    <label>Tanggal Kembali</label>
+    <input type="date" id="tglKembali">
+
+    <label>Scan KTM / Kartu Member</label>
+    <input type="file" id="berkas" accept=".pdf,image/*">
+
+    <div class="checkbox">
+      <label><input type="checkbox" id="setuju"> Saya setuju mengembalikan buku tepat waktu</label>
+    </div>
+
+    <div class="tombol">
+      <button type="button" onclick="pinjam()">Pinjam</button>
+      <button type="button" class="reset" onclick="location.reload()">Reset</button>
+    </div>
+  </div>
+
+  <div class="form" id="hasil" hidden></div>
+
+  <footer>
+    <p>&copy; 2026 Perpustakaan Digital - Kelompok A4 - Teknologi Informasi UIN Mataram</p>
+  </footer>
+
+  <script>
+    function pinjam() {
+
+      var nama = document.getElementById("nama").value;
+      var buku = document.getElementById("buku").value;
+      var tglPinjam = document.getElementById("tglPinjam").value;
+      var tglKembali = document.getElementById("tglKembali").value;
+      var berkas = document.getElementById("berkas").files[0];
+      var setuju = document.getElementById("setuju").checked;
+
+      if (nama == "") {
+        alert("Nama Lengkap tidak boleh kosong!");
+        return;
+      }
+      if (buku == "") {
+        alert("Judul Buku harus dipilih!");
+        return;
+      }
+      if (tglPinjam == "") {
+        alert("Tanggal Pinjam tidak boleh kosong!");
+        return;
+      }
+      if (tglKembali == "") {
+        alert("Tanggal Kembali tidak boleh kosong!");
+        return;
+      }
+      if (tglKembali < tglPinjam) {
+        alert("Tanggal kembali tidak boleh sebelum tanggal pinjam!");
+        return;
+      }
+      if (berkas == undefined) {
+        alert("Scan KTM / Kartu Member harus diunggah!");
+        return;
+      }
+      if (setuju == false) {
+        alert("Anda harus setuju mengembalikan buku tepat waktu!");
+        return;
+      }
+
+      var gambar = "";
+      if (berkas.type.startsWith("image/")) {
+        var alamatGambar = URL.createObjectURL(berkas);
+        gambar = "<img src='" + alamatGambar + "' width='250'>";
+      }
+
+      document.getElementById("hasil").innerHTML =
+        "<h2>Peminjaman Berhasil</h2>" +
+        "<div>Nama: " + nama + "</div>" +
+        "<div>Judul Buku: " + buku + "</div>" +
+        "<div>Tanggal Pinjam: " + tglPinjam + "</div>" +
+        "<div>Tanggal Kembali: " + tglKembali + "</div>" +
+        "<div>Berkas: " + berkas.name + "</div>" + gambar +
+        "<div class='tombol'><button type='button' onclick='location.reload()'>Kembali ke Form</button></div>";
+
+      document.getElementById("formPinjam").hidden = true;
+      document.getElementById("hasil").hidden = false;
+    }
+  </script>
+</body>
+</html>
