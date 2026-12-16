@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan Digital</title>
+  <link rel="stylesheet" href="newmember.css">
+</head>
+<body>
+
+  <header>
+        <a href="index.html">
+            <img src="logoperpus.png" alt="Logo Perpustakaan">
+        </a>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="About.html">About</a>
+            <a href="katalog.html">Katalog</a>
+            <a href="newmember.html">Member Baru</a>
+            <a href="peminjaman.html">Pinjam</a>
+            <a href="formulir.html">Usulan Buku</a>
+        </nav>
+    </header>
+
+  <div class="judul">
+    <h1>Pendaftaran Member Baru</h1>
+  </div>
+
+  <div class="form" id="formDaftar">
+
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama">
+
+    <label>NIM / No. Identitas</label>
+    <input type="text" id="nim">
+
+    <label>Tanggal Lahir</label>
+    <input type="date" id="tgl">
+
+    <label>Jenis Kelamin</label>
+    <div class="radio-group">
+      <label><input type="radio" name="gender" value="Laki-laki"> Laki-laki</label>
+      <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+    </div>
+
+    <label>Program Studi</label>
+    <select id="prodi">
+      <option value="">-- Pilih Program Studi --</option>
+      <option>Teknologi Informasi</option>
+      <option>Sistem Informasi</option>
+      <option>Lainnya</option>
+    </select>
+
+    <label>Alamat</label>
+    <textarea id="alamat" rows="3"></textarea>
+
+    <div class="checkbox">
+      <label><input type="checkbox" id="setuju"> Saya setuju mematuhi peraturan Perpustakaan Digital</label>
+    </div>
+
+    <div class="tombol">
+      <button type="button" onclick="daftar()">Daftar</button>
+      <button type="button" class="reset" onclick="location.reload()">Reset</button>
+    </div>
+  </div>
+
+  <div class="form" id="hasil" hidden></div>
+
+  <footer>
+    <p>&copy; 2026 Perpustakaan Digital - Kelompok A4 - Teknologi Informasi UIN Mataram</p>
+  </footer>
+
+  <script>
+    function daftar() {
+
+      // 1. Ambil isi formulir
+      var nama = document.getElementById("nama").value;
+      var nim = document.getElementById("nim").value;
+      var tgl = document.getElementById("tgl").value;
+      var prodi = document.getElementById("prodi").value;
+      var alamat = document.getElementById("alamat").value;
+      var gender = document.querySelector("input[name='gender']:checked");
+      var setuju = document.getElementById("setuju").checked;
+
+      // 2. Cek isian. Kalau ada yang kosong, tampilkan pesan lalu berhenti
+      if (nama == "") {
+        alert("Nama Lengkap tidak boleh kosong!");
+        return;
+      }
+      if (nim == "") {
+        alert("NIM tidak boleh kosong!");
+        return;
+      }
+      if (tgl == "") {
+        alert("Tanggal Lahir tidak boleh kosong!");
+        return;
+      }
+      if (gender == null) {
+        alert("Jenis Kelamin harus dipilih!");
+        return;
+      }
+      if (prodi == "") {
+        alert("Program Studi harus dipilih!");
+        return;
+      }
+      if (alamat == "") {
+        alert("Alamat tidak boleh kosong!");
+        return;
+      }
+      if (setuju == false) {
+        alert("Anda harus menyetujui peraturan!");
+        return;
+      }
+
+      // 4. Tampilkan hasil. Tanda + dipakai untuk menyambung teks
+      document.getElementById("hasil").innerHTML =
+        "<h2>Pendaftaran Berhasil</h2>" +
+        "<div>Nama: " + nama + "</div>" +
+        "<div>NIM: " + nim + "</div>" +
+        "<div>Tanggal Lahir: " + tgl + "</div>" +
+        "<div>Jenis Kelamin: " + gender.value + "</div>" +
+        "<div>Program Studi: " + prodi + "</div>" +
+        "<div>Alamat: " + alamat + "</div>" +
+        "<div class='tombol'><button type='button' onclick='location.reload()'>Kembali ke Form</button></div>";
+
+      // 5. Sembunyikan formulir, tampilkan hasil
+      document.getElementById("formDaftar").hidden = true;
+      document.getElementById("hasil").hidden = false;
+    }
+  </script>
+</body>
+</html>
